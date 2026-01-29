@@ -44,7 +44,7 @@ public class perpustakaan extends javax.swing.JFrame {
             int no = 1;
     // Query yang lebih rapi dengan spasi dan tanda petik yang benar
     String cari = txtCari.getText();
-    String sql = "SELECT * FROM datamahasiswa WHERE kode LIKE '%" + cari + "%' "
+    String sql = "SELECT * FROM data_buku WHERE kode LIKE '%" + cari + "%' "
                + "OR judul_buku LIKE '%" + cari + "%' "
                + "OR pengarang LIKE '%" + cari + "%' "
                + "OR penerbit LIKE '%" + cari + "%' "
@@ -55,9 +55,7 @@ public class perpustakaan extends javax.swing.JFrame {
     java.sql.ResultSet res = stm.executeQuery(sql);
 
     while (res.next()) {
-        // Pastikan jumlah kolom di database sesuai (1 sampai 5)
-        model.addRow(new Object[]{no++, res.getString(1), res.getString(2), 
-                     res.getString(3), res.getString(4), res.getString(5)});
+        model.addRow(new Object[]{no++, res.getString(1), res.getString(2), res.getString(3), res.getString(4), res.getString(5)});
     }
     TabPerpustakaan.setModel(model);
 
@@ -264,7 +262,7 @@ public class perpustakaan extends javax.swing.JFrame {
     private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
         // TODO add your handling code here:
         try {
-             String sql = " INSERT INTO datamahasiswa VALUES ('" + txtKode.getText() +"','" + txtJudul.getText() +"','" + txtPengarang.getText() +"','" + txtPenerbit.getText() +"','" + txtTahun.getText() +"')";
+             String sql = " INSERT INTO data_buku VALUES ('" + txtKode.getText() +"','" + txtJudul.getText() +"','" + txtPengarang.getText() +"','" + txtPenerbit.getText() +"','" + txtTahun.getText() +"')";
              java.sql.Connection conn = (Connection) Koneksi.configDB();
              java.sql.PreparedStatement pstm = conn.prepareStatement(sql);
              pstm.execute();
@@ -279,7 +277,7 @@ public class perpustakaan extends javax.swing.JFrame {
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
         // TODO add your handling code here:
         try {
-             String sql = "DELETE FROM datamahasiswa WHERE kode='" + txtKode.getText() +"'";       
+             String sql = "DELETE FROM data_buku WHERE kode='" + txtKode.getText() +"'";       
              java.sql.Connection conn = (Connection) Koneksi.configDB();
              java.sql.PreparedStatement pstm = conn.prepareStatement(sql);
              pstm.execute();
@@ -294,7 +292,7 @@ public class perpustakaan extends javax.swing.JFrame {
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
         // TODO add your handling code here:
          try {
-             String sql = "UPDATE datamahasiswa SET kode='" + txtKode.getText()
+             String sql = "UPDATE data_buku SET kode='" + txtKode.getText()
                      + "',judul_buku'" + txtJudul.getText()
                      + "',pengarang='" + txtPengarang.getText()
                      + "',penerbit='" + txtPenerbit.getText()
@@ -324,7 +322,7 @@ public class perpustakaan extends javax.swing.JFrame {
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
         // TODO add your handling code here:
         try {
-             String sql = "SELECT * FROM datamahasiswa where kode like '%"
+             String sql = "SELECT * FROM data_buku where kode like '%"
                      + txtCari.getText() + "%'"
                      + "or judul_buku like '%" + txtCari.getText()
                      + "%'" + "or pengarang like '%" + txtCari.getText()
@@ -355,7 +353,7 @@ public class perpustakaan extends javax.swing.JFrame {
         txtPengarang.setText(pengarang);
         
         String penerbit = TabPerpustakaan.getValueAt(baris, 4).toString();
-        txtPengarang.setText(pengarang);
+        txtPenerbit.setText(penerbit);
         
         String tahun = TabPerpustakaan.getValueAt(baris, 5).toString();
         txtTahun.setText(tahun);

@@ -13,7 +13,7 @@ public class Koneksi {
     private static Connection mysqlconfig;
     public static Connection configDB() throws SQLException {
         try {
-            // Ganti 'nama_databasemu' dengan nama database di phpMyAdmin
+            
             String url = "jdbc:mysql://localhost:3306/perpustakaan"; 
             String user = "root";
             String pass = "";
