@@ -7,7 +7,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 /**
  *
- * @author Alika
+ * @author lika
  */
 public class Koneksi {
     private static Connection mysqlconfig;

@@ -12,7 +12,7 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author Alika
+ * @author lika
  */
 public class perpustakaan extends javax.swing.JFrame {
    
